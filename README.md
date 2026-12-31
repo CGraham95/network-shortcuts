@@ -37,3 +37,7 @@ Self-contained shortcuts go straight in `shortcuts/` with a row in the table.
 Tools that need a script get one file in `scripts/` plus a section in
 `scripts/README.md`. Don't commit customer CLI output — `.gitignore` already
 blocks `*.log` and `captures/`.
+
+These scripts are written with AI assistance. They're reviewed before commit,
+but treat them as starting points, not gospel — suggestions, corrections and
+contributions are welcome. Open a PR or ping Christian.
