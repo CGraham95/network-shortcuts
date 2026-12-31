@@ -11,9 +11,10 @@ Tools). Nothing to install. macOS-only for the clipboard/pbpaste paths.
 
 | Tool | Status | What it does |
 |------|--------|--------------|
-| [wtp-table](wtp-table/) | Working | AP status table from managed-FortiAP CLI output |
-| [subnet-cheatsheet](subnet-cheatsheet/) | Planned | CIDR/mask/wildcard cheat sheet, printable + Shortcut |
-| [password-generator](password-generator/) | Planned | Fortinet-friendly admin password generator + Shortcut |
+| [wtp-table](wtp-table/) | Working + exported | AP status table from managed-FortiAP CLI output |
+| [subnet-cheatsheet](subnet-cheatsheet/) | Shortcut exported, script TBD | CIDR/mask/wildcard cheat sheet |
+| [password-generator](password-generator/) | Shortcut exported, script TBD | Fortinet-friendly admin password generator |
+| File Hash | Shortcut exported, not yet in repo | Hash a file |
 
 ## Repository layout
 
