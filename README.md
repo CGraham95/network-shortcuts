@@ -10,10 +10,10 @@ No dependencies. macOS only (clipboard/pbpaste paths).
 
 | Tool | Status | Function |
 |------|--------|----------|
-| [scripts/wtp_table.py](scripts/wtp_table.py) + WTP Status Table | Working | AP status table from managed-FortiAP CLI output |
-| Subnet Cheatsheet | `.shortcut` | CIDR/mask/wildcard cheat sheet |
-| Password Generator | `.shortcut` | Fortinet-friendly admin password |
-| File Hash | `.shortcut` | Hash a file |
+| [scripts/wtp_table.py](scripts/wtp_table.py) + WTP Status Table | Complete | AP status table from managed-FortiAP CLI output |
+| Subnet Cheatsheet | Complete | CIDR/mask/wildcard cheat sheet |
+| Password Generator | Complete | Fortinet-friendly password |
+| File Hash | Complete | Hash a file |
 
 ## Repository layout
 
@@ -24,15 +24,21 @@ shortcuts/           # exported .shortcut files
 
 ## Install
 
+- Scripts: clone this repo (see below).
+- Shortcuts: see import steps below.
+
 ### Import a shortcut (macOS)
 
-1. Open Shortcuts.app.
-2. Open the `.shortcut` file (double-click, or AirDrop it to yourself) and
-   click **Add Shortcut**. First import of an outside shortcut requires
-   System Settings → Privacy & Security → Shortcuts → **Allow Untrusted
-   Shortcuts**.
-3. The shortcut appears in the Shortcuts library. Run it, or pin it to the
-   menu bar / assign a keyboard shortcut in the shortcut's settings.
+Per Apple's "Import shortcuts and Automator workflows on Mac"
+(support.apple.com/guide/shortcuts-mac/apd02bffbaac/mac):
+
+- Double-click the `.shortcut` file in the Finder, or
+- Drag it into the main window of the Shortcuts app, or
+- Drag it onto the Shortcuts app in the Dock.
+
+First import of a shortcut from outside the Shortcuts gallery may require
+System Settings → Privacy & Security → Shortcuts → **Allow Untrusted
+Shortcuts**. Imported shortcuts appear in your Shortcuts library.
 
 ### Install a backing script to `~/bin`
 
