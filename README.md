@@ -24,10 +24,35 @@ shortcuts/           # exported .shortcut files
 
 ## Install
 
-- Scripts: clone this repo.
-- Shortcuts: open or AirDrop the `.shortcut` from `shortcuts/`. First import
-  of an outside shortcut requires System Settings → Privacy & Security →
-  Shortcuts → **Allow Untrusted Shortcuts**.
+### Import a shortcut (macOS)
+
+1. Open Shortcuts.app.
+2. Open the `.shortcut` file (double-click, or AirDrop it to yourself) and
+   click **Add Shortcut**. First import of an outside shortcut requires
+   System Settings → Privacy & Security → Shortcuts → **Allow Untrusted
+   Shortcuts**.
+3. The shortcut appears in the Shortcuts library. Run it, or pin it to the
+   menu bar / assign a keyboard shortcut in the shortcut's settings.
+
+### Install a backing script to `~/bin`
+
+Scripts that a shortcut calls by absolute path must exist at the path the
+shortcut expects. Convention here is `~/bin/<script>.py`:
+
+```bash
+mkdir -p ~/bin
+cp scripts/wtp_table.py ~/bin/wtp_table.py
+chmod +x ~/bin/wtp_table.py
+```
+
+Check the shortcut's Run Shell Script action for the exact path it calls and
+match it. If the shortcut embeds the script instead of calling a file, no
+copy is needed — but the embedded copy is stale after any repo update.
+
+`~/bin` is on the default PATH on most macOS setups; if `which wtp_table.py`
+finds nothing, add `export PATH="$HOME/bin:$PATH"` to your shell profile.
+Scripts here run via `/usr/bin/python3` explicitly, so PATH does not affect
+them inside Shortcuts.
 
 ## Contributing
 
