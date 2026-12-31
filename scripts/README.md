@@ -1,57 +1,49 @@
 # scripts/
 
-Standalone macOS scripts that back the shortcuts in `../shortcuts/` — and any
-future shortcut that needs one. Stdlib-only Python 3 (`/usr/bin/python3`),
-macOS-oriented (pbpaste/clipboard paths).
+Scripts backing the shortcuts in `../shortcuts/`. Stdlib-only Python 3
+(`/usr/bin/python3`). macOS only (pbpaste/clipboard paths).
 
 ## wtp_table.py
 
-AP status table from FortiGate managed-FortiAP CLI output, for pasting into
-tickets and chat.
+AP status table from FortiGate managed-FortiAP CLI output.
 
-### What it reads
+### Input
 
-Paste the output of these two commands into one text block:
+Combined output of:
 
 ```cli
 get wireless-controller wtp
 diagnose wireless-controller wlac -c wtp
 ```
 
-Extra text around the capture (prompts, banners, ARP output) is ignored.
-Avoid pasting extra lines that contain the literal `wtp-id:` — they get
-picked up as phantom configured APs in the "configured but absent" note.
+Extra text (prompts, banners, ARP output) is ignored. Lines containing the
+literal `wtp-id:` outside the `get` output are parsed as configured APs and
+reported as "configured but absent".
 
 ### Usage
 
 ```bash
-python3 wtp_table.py capture.txt   # from a file
-python3 wtp_table.py               # from the macOS clipboard (pbpaste)
-pbpaste | python3 wtp_table.py     # same, explicit pipe
+python3 wtp_table.py capture.txt   # file argument
+python3 wtp_table.py               # macOS clipboard (pbpaste)
+pbpaste | python3 wtp_table.py     # explicit pipe
 ```
 
 ### Output
 
-Markdown table: WTP, serial, state, CAPWAP IP, join time, last failure —
-plus a connected/not-connected summary and a note on configured APs missing
-from the live dump.
+Markdown table: WTP, serial, state, CAPWAP IP, join time, last failure.
+Summary line: connected/not-connected count. Configured APs absent from the
+live dump are listed separately.
 
 ### Shortcut
 
-"WTP Status Table" shortcut wraps this script:
+"WTP Status Table": copies `diagnose wireless-controller wlac -c wtp` to the
+clipboard, prompts for pasted CLI output, runs the script, shows the table.
 
-1. Copies `diagnose wireless-controller wlac -c wtp` to the clipboard.
-2. Asks you to paste the CLI output.
-3. Runs the script and shows the table.
+Exported copy: `../shortcuts/WTP Status Table.shortcut`. If the exported
+shortcut embeds the script instead of calling this file, this copy is the
+reference version — re-export the shortcut after changes.
 
-The exported `.shortcut` lives in `../shortcuts/WTP Status Table.shortcut`.
-Note: if the exported shortcut embeds the script rather than calling this
-file, this copy is documentation-of-record — keep them in sync by re-exporting
-the shortcut after changes.
+## Adding a script
 
-## Adding a new script
-
-One file per tool, named for what it does (`subnet_cheatsheet.py`, not
-`helper.py`). Stdlib only; no installs. Document it here with a section like
-the one above, add a row to the tool table in `../README.md`, and commit the
-script and the doc change together.
+One file per tool. Name it for its function. Stdlib only. Add a section above,
+a row in `../README.md`, and commit code and docs together.
