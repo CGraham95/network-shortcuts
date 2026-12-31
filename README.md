@@ -1,8 +1,8 @@
 # network-shortcuts
 
-A collection of Apple Shortcuts for the Liquid Networx network team. Where a
-tool needs a macOS script, it lives in its own folder with that script and a
-README; otherwise the `.shortcut` file in `shortcuts/` is self-contained.
+A collection of Apple Shortcuts for the Liquid Networx network team. Shortcuts
+that need a macOS script get it here in `scripts/`; the rest are
+self-contained and live in `shortcuts/`.
 
 Everything is stdlib-only Python 3 (`/usr/bin/python3`, Xcode Command Line
 Tools). Nothing to install. macOS-only for the clipboard/pbpaste paths.
@@ -11,7 +11,7 @@ Tools). Nothing to install. macOS-only for the clipboard/pbpaste paths.
 
 | Tool | Status | What it does |
 |------|--------|--------------|
-| [wtp-table](wtp-table/) | Working + exported | AP status table from managed-FortiAP CLI output |
+| [scripts/wtp_table.py](scripts/wtp_table.py) + WTP Status Table shortcut | Working + exported | AP status table from managed-FortiAP CLI output |
 | Subnet Cheatsheet | `.shortcut` only | CIDR/mask/wildcard cheat sheet |
 | Password Generator | `.shortcut` only | Fortinet-friendly admin password |
 | File Hash | `.shortcut` only | Hash a file |
@@ -19,15 +19,14 @@ Tools). Nothing to install. macOS-only for the clipboard/pbpaste paths.
 ## Repository layout
 
 ```
-wtp-table/           # folder for tools with script dependencies
+scripts/             # one file per tool that needs a script; see scripts/README.md
   wtp_table.py
-  README.md
 shortcuts/           # exported .shortcut files for team distribution
 ```
 
 ## Sharing with the team
 
-- Scripts (wtp-table): clone this repo.
+- Scripts: clone this repo.
 - Shortcuts: grab the exported `.shortcut` from `shortcuts/`, AirDrop or open
   it. First import of an outside shortcut requires System Settings → Privacy &
   Security → Shortcuts → **Allow Untrusted Shortcuts**.
@@ -35,5 +34,6 @@ shortcuts/           # exported .shortcut files for team distribution
 ## Contributing
 
 Self-contained shortcuts go straight in `shortcuts/` with a row in the table.
-Tools with script dependencies get their own folder. Don't commit customer
-CLI output — `.gitignore` already blocks `*.log` and `captures/`.
+Tools that need a script get one file in `scripts/` plus a section in
+`scripts/README.md`. Don't commit customer CLI output — `.gitignore` already
+blocks `*.log` and `captures/`.

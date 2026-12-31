@@ -4,15 +4,14 @@ Exported `.shortcut` files for team distribution.
 
 | Shortcut | Dependencies | Purpose |
 |----------|--------------|---------|
-| WTP Status Table.shortcut | `../wtp-table/wtp_table.py` | Paste CLI output → Markdown AP table |
+| WTP Status Table.shortcut | `../scripts/wtp_table.py` (unless embedded — see note) | Paste CLI output → Markdown AP table |
 | Subnet Cheatsheet.shortcut | None (self-contained) | CIDR/mask/wildcard cheat sheet |
 | Password Generator.shortcut | None (self-contained) | Fortinet-friendly admin password |
 | File Hash.shortcut | None (self-contained) | Hash a file |
 
-Note: WTP Status Table embeds its behavior at export time — if the embedded
-variant is used it's standalone too; if it calls `wtp-table/wtp_table.py`,
-teammates need a repo clone and the script on the expected path. Check the
-shortcut's Run Shell Script action to see which.
+Note: if the WTP Status Table shortcut embeds its script rather than calling
+`../scripts/wtp_table.py`, it's standalone too — check its Run Shell Script
+action. Either way, re-export and re-commit after changes to the script.
 
 Import: open the `.shortcut` file (or AirDrop it). First import of an outside
 shortcut requires System Settings → Privacy & Security → Shortcuts →
